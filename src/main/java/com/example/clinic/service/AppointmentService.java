@@ -21,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Service
@@ -242,7 +243,10 @@ public class AppointmentService {
                 throw new ConflictException(
                         "Doctor already has an appointment from "
                                 + a.getScheduledAt()
-                                + " to " + existingEnd);
+                                + " to " + existingEnd,
+                        Map.of(
+                                "conflictingStart", a.getScheduledAt().toString(),
+                                "conflictingEnd", existingEnd.toString()));
             }
         }
     }

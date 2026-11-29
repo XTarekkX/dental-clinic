@@ -21,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Service
@@ -71,7 +72,8 @@ public class PaymentService {
         if (request.amount().compareTo(balanceDue) > 0) {
             throw new PaymentExceedsBalanceException(
                     "Payment amount " + request.amount()
-                            + " exceeds balance due of " + balanceDue);
+                            + " exceeds balance due of " + balanceDue,
+                    Map.of("balanceDue", balanceDue));
         }
 
         Payment payment = Payment.builder()
